@@ -115,10 +115,11 @@ footer { padding-block: 34px 48px; color: var(--muted); font-size: 13px; }
 .box p { margin: 0 0 6px; }
 h3.sub { margin: 18px 0 8px; }
 .tag { display: inline-block; font: 500 11px var(--f-data); letter-spacing: 0.04em; text-transform: uppercase; border-radius: 99px; padding: 2px 8px; margin-bottom: 6px; border: 1px solid var(--line); color: var(--muted); }
-.tag.nova { border-color: #d98a1c; color: #b36b00; }
+.tag.nova, .tag.imprimir { border-color: #d98a1c; color: #b36b00; }
 .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; background: #2f6fd6; }
 .dot.nova { background: #e8a33d; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tag.nova { color: #f0b860; } }
+.dot.imprimir { background: #d9608a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tag.nova, :root:not([data-theme="light"]) .tag.imprimir { color: #f0b860; } }
 </style>
 </head>
 <body>
@@ -148,9 +149,9 @@ h3.sub { margin: 18px 0 8px; }
         <h3>Comprar</h3><p id="v-comprar"></p>
       </div>
     </div>
-    <h3 class="sub">Reaproveitar da R2.2 (já impressas)</h3>
+    <h3 class="sub">Peças da R2.2 que continuam</h3>
     <div class="scroll"><table>
-      <thead><tr><th>Peça</th><th class="num">Qtd</th><th>O que muda nela</th></tr></thead><tbody id="v-reap"></tbody>
+      <thead><tr><th>Peça</th><th class="num">Qtd</th><th>Situação</th><th>O que muda nela</th></tr></thead><tbody id="v-reap"></tbody>
     </table></div>
     <h3 class="sub">Compradas que continuam</h3>
     <ul class="open" id="v-reapc"></ul>
@@ -178,7 +179,7 @@ h3.sub { margin: 18px 0 8px; }
 
   <section id="pecas">
     <h2>Catálogo de peças impressas</h2>
-    <p class="lead">Todas as peças impressas da versão atual. <b>Novas</b> são as que precisam ser impressas; <b>reaproveitadas</b> já estão impressas desde a R2.2 (o STL fica para reimprimir se quebrar). Massa e horas são estimadas (PETG, 0,2 mm, 4 perímetros, 25%). O STEP de cada peça está na posição de montagem.</p>
+    <p class="lead">Todas as peças impressas da versão atual. <b>Novas</b> são peças da R3; <b>a imprimir</b> são peças da R2.2 que continuam e também vão ser impressas; <b>reaproveitadas</b> já estão impressas. Massa e horas são estimadas (PETG, 0,2 mm, 4 perímetros, 25%). O STEP de cada peça está na posição de montagem.</p>
     <div class="controls">
       <input type="search" id="q" placeholder="Procurar peça…" aria-label="Procurar peça">
       <span id="chips" style="display:contents"></span>
@@ -190,7 +191,7 @@ h3.sub { margin: 18px 0 8px; }
 
   <section id="mesas">
     <h2>Mesas de impressão</h2>
-    <p class="lead">Só as peças novas, já arrumadas na mesa e sem suporte. A: 260 × 260. B e C: Creality 220 × 220. As 3 impressoras podem trabalhar ao mesmo tempo.</p>
+    <p class="lead">Tudo o que falta imprimir (menos a rampa e o forro), já arrumado na mesa e sem suporte. A: 260 × 260. B e C: Creality 220 × 220. As 3 impressoras podem trabalhar ao mesmo tempo.</p>
     <div class="scroll"><table>
       <thead><tr><th>Mesa</th><th>Impressora</th><th>Peças</th><th class="num">Horas</th><th></th></tr></thead>
       <tbody id="mrows"></tbody><tfoot id="mfoot"></tfoot>
@@ -283,13 +284,14 @@ function quadro(lista, tabs, embed, load, cap, open) {
 try {
   const M = await (await fetch('data/manifest.json')).json();
   const V = M.versao;
-  const novas = M.pecas.filter((p) => p.status === 'nova'), reap = M.pecas.filter((p) => p.status === 'reaproveitada');
-  const hN = M.placas.reduce((s, m) => s + m.horas, 0), gN = novas.reduce((s, p) => s + p.massa_g * p.quantidade, 0);
-  const nReap = reap.reduce((s, p) => s + p.quantidade, 0);
+  const novas = M.pecas.filter((p) => p.status === 'nova'), reap = M.pecas.filter((p) => p.status === 'reaproveitada'), aimp = M.pecas.filter((p) => p.status === 'imprimir');
+  const imprimir = novas.concat(aimp);
+  const hN = M.placas.reduce((s, m) => s + m.horas, 0), gN = imprimir.reduce((s, p) => s + p.massa_g * p.quantidade, 0);
+  const nReap = reap.reduce((s, p) => s + p.quantidade, 0), nAimp = aimp.reduce((s, p) => s + p.quantidade, 0);
   $('specs').innerHTML = [
     ['Versão', `${V.versao} · ${V.data}`], ['Bola', M.bola], ['Elevador', 'rosca, 1 bola por volta'],
-    ['Gabinete livre', M.gabinete_mm.join(' × ') + ' mm'], ['Imprimir', `${novas.length} peças · ${M.placas.length} mesas · ≈ ${fmt(hN, 0)} h`],
-    ['Reaproveitadas', `${nReap} peças da R2.2`], ['Checagens', `${M.checagens.ok} de ${M.checagens.total} ok`],
+    ['Gabinete livre', M.gabinete_mm.join(' × ') + ' mm'], ['Imprimir', `${imprimir.length} arquivos · ${M.placas.length} mesas · ≈ ${fmt(hN, 0)} h`],
+    ['Da R2.2', `${nAimp} a imprimir · ${nReap} reaproveitada${nReap === 1 ? '' : 's'}`], ['Checagens', `${M.checagens.ok} de ${M.checagens.total} ok`],
   ].map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
   $('foot').textContent = `Gerado de data/manifest.json em ${M.gerado_em.split('-').reverse().join('/')}.`;
 
@@ -297,10 +299,11 @@ try {
   $('v-titulo').textContent = `Versão atual: ${V.versao} · ${V.titulo}`;
   $('v-resumo').textContent = V.resumo;
   $('v-mudou').innerHTML = V.mudou.map(([t, d]) => `<li><b>${esc(t)}.</b> ${esc(d)}</li>`).join('');
-  $('v-imprimir').innerHTML = `<b>${novas.length} peças novas</b> em ${M.placas.length} mesas, ≈ ${fmt(hN, 0)} h e ${fmt(gN, 0)} g de PETG, sem suporte: ${novas.map((p) => esc(tx(p.nome))).join(', ')}. <a href="#mesas">Mesas</a>`;
+  $('v-imprimir').innerHTML = `<b>${novas.length} peças novas</b> (${novas.map((p) => esc(tx(p.nome))).join(', ')}) e <b>${nAimp} da R2.2</b> (${aimp.map((p) => esc(tx(p.nome))).join(', ')}), em ${M.placas.length} mesas, ≈ ${fmt(hN, 0)} h e ${fmt(gN, 0)} g de PETG, sem suporte. <a href="#mesas">Mesas</a>`;
   $('v-sai').innerHTML = `<li><b>Impressas:</b> ${V.sai_impressas.map((x) => esc(tx(x))).join(', ')}.</li>` + V.sai_compradas.map((x) => `<li>${esc(x)}</li>`).join('');
   $('v-comprar').textContent = `${V.comprar} Parafusos e miudezas do estoque: ${V.parafusos.join('; ')}.`;
-  $('v-reap').innerHTML = V.reaproveitadas.map((p) => `<tr><td>${esc(tx(p.peca))}</td><td class="num">${p.qtd}</td><td class="wrapt">${esc(tx(p.nota))}</td></tr>`).join('');
+  const SIT = { imprimir: 'a imprimir', reaproveitada: 'já impressa' };
+  $('v-reap').innerHTML = V.reaproveitadas.map((p) => `<tr><td>${esc(tx(p.peca))}</td><td class="num">${p.qtd}</td><td>${SIT[p.status] || ''}</td><td class="wrapt">${esc(tx(p.nota))}</td></tr>`).join('');
   $('v-reapc').innerHTML = V.reaproveita_compradas.map((x) => `<li>${esc(x)}</li>`).join('');
 
   quadro(M.paginas, 'vtabs', 'vembed', 'vload', 'vcap', 'vopen');
@@ -317,16 +320,17 @@ try {
   vista(M.vistas[0].arquivo);
 
   // ---------- pecas ----------
-  const ST = { nova: 'Novas (imprimir)', reaproveitada: 'Reaproveitadas (R2.2)' };
+  const ST = { nova: 'Novas (imprimir)', imprimir: 'R2.2 (imprimir)', reaproveitada: 'Reaproveitadas (R2.2)' };
+  const ORD = { nova: 0, imprimir: 1, reaproveitada: 2 }, TAG = { nova: 'nova · imprimir', imprimir: 'a imprimir', reaproveitada: 'reaproveitada' };
   const ativo = new Set(Object.keys(ST));
   $('chips').innerHTML = Object.entries(ST).map(([k, t]) => `<button class="chip" data-st="${k}" aria-pressed="true"><i class="dot ${k}"></i>${t}</button>`).join('');
   function renderPecas() {
     const q = $('q').value.trim().toLowerCase(), by = $('sort').value;
     const list = M.pecas.filter((p) => ativo.has(p.status) && (!q || (p.nome + ' ' + p.id + ' ' + p.funcao).toLowerCase().includes(q)))
-      .sort((a, b) => by === 'horas' ? b.horas - a.horas : by === 'massa' ? b.massa_g - a.massa_g : by === 'alt' ? b.altura_mm - a.altura_mm : (a.status === b.status ? a.nome.localeCompare(b.nome, 'pt-BR') : a.status === 'nova' ? -1 : 1));
+      .sort((a, b) => by === 'horas' ? b.horas - a.horas : by === 'massa' ? b.massa_g - a.massa_g : by === 'alt' ? b.altura_mm - a.altura_mm : (a.status === b.status ? a.nome.localeCompare(b.nome, 'pt-BR') : ORD[a.status] - ORD[b.status]));
     $('parts').innerHTML = list.map((p) => `<article class="part">
       <div class="thumb"><img src="img/${p.thumb}" alt="${esc(tx(p.nome))}" loading="lazy"></div>
-      <div class="body"><div><span class="tag ${p.status}">${p.status === 'nova' ? 'nova · imprimir' : 'reaproveitada'}</span>
+      <div class="body"><div><span class="tag ${p.status}">${TAG[p.status]}</span>
       <h3>${esc(tx(p.nome))}${p.quantidade > 1 ? ' × ' + p.quantidade : ''}</h3><div class="file">${esc(p.id)}</div></div>
       <dl><dt>Na mesa</dt><dd>${fmt(p.mesa_mm[0])} × ${fmt(p.mesa_mm[1])} × ${fmt(p.altura_mm)} mm</dd>
       <dt>Massa</dt><dd>${fmt(p.massa_g, 0)} g</dd><dt>Horas</dt><dd>${fmt(p.horas)} h</dd>

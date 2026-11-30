@@ -5,7 +5,7 @@
   "tag": "r3.0",
   "data": "24/11/2026",
   "titulo": "Elevador de rosca (espiral) e bola de aço de 15 mm",
-  "resumo": "A bola passa de 1\" (25,4 mm, 67 g) para aço de 15 mm (14 g). O elevador de cabine com correia dá lugar a um elevador de rosca: uma espiral girada pelo N20 sobe uma bola por volta. Quase tudo o que já está impresso da R2.2 continua: só entram 9 peças novas, e nada precisa ser comprado.",
+  "resumo": "A bola passa de 1\" (25,4 mm, 67 g) para aço de 15 mm (14 g). O elevador de cabine com correia dá lugar a um elevador de rosca: uma espiral girada pelo N20 sobe uma bola por volta. As peças da R2.2 que continuam são impressas de novo (menos a rampa), junto com 9 peças novas; nada precisa ser comprado.",
   "mudou": [
    [
     "Elevador de rosca",
@@ -70,85 +70,99 @@
     "peca": "Fila",
     "arquivo": "fila.stl",
     "qtd": 1,
-    "nota": "recebe a tira da fila"
+    "nota": "recebe a tira da fila",
+    "status": "imprimir"
    },
    {
     "peca": "Rampa",
     "arquivo": "rampa.stl",
     "qtd": 1,
-    "nota": "recebe o forro; presa nos braços da armação de cima"
+    "nota": "recebe o forro; presa nos braços da armação de cima",
+    "status": "reaproveitada"
    },
    {
     "peca": "Fila esquerda",
     "arquivo": "fila_esquerda.stl",
     "qtd": 1,
-    "nota": "recebe a tira da fila esquerda"
+    "nota": "recebe a tira da fila esquerda",
+    "status": "imprimir"
    },
    {
     "peca": "Bloco esquerdo de cima",
     "arquivo": "bloco_esquerdo_de_cima.stl",
     "qtd": 1,
-    "nota": "fica como está"
+    "nota": "fica como está",
+    "status": "imprimir"
    },
    {
     "peca": "Bloco esquerdo de baixo",
     "arquivo": "bloco_esquerdo_de_baixo.stl",
     "qtd": 1,
-    "nota": "fica como está"
+    "nota": "fica como está",
+    "status": "imprimir"
    },
    {
     "peca": "Bloco direito",
     "arquivo": "bloco_direito__x2.stl",
     "qtd": 2,
-    "nota": "fica como está"
+    "nota": "fica como está",
+    "status": "imprimir"
    },
    {
     "peca": "Carro A",
     "arquivo": "carro_a.stl",
     "qtd": 1,
-    "nota": "fica como está"
+    "nota": "fica como está",
+    "status": "imprimir"
    },
    {
     "peca": "Carro B",
     "arquivo": "carro_b.stl",
     "qtd": 1,
-    "nota": "o anel recebe a bucha"
+    "nota": "o anel recebe a bucha",
+    "status": "imprimir"
    },
    {
     "peca": "Bandeja esquerda",
     "arquivo": "bandeja_esquerda.stl",
     "qtd": 1,
-    "nota": "fica como está"
+    "nota": "fica como está",
+    "status": "imprimir"
    },
    {
     "peca": "Bandeja do meio",
     "arquivo": "bandeja_do_meio.stl",
     "qtd": 1,
-    "nota": "fica como está"
+    "nota": "fica como está",
+    "status": "imprimir"
    },
    {
     "peca": "Bandeja direita",
     "arquivo": "bandeja_direita.stl",
     "qtd": 1,
-    "nota": "fica como está"
+    "nota": "fica como está",
+    "status": "imprimir"
    },
    {
     "peca": "Prateleira da esteira esquerda",
     "arquivo": "prateleira_da_esteira_esquerda.stl",
     "qtd": 1,
-    "nota": "fica como está"
+    "nota": "fica como está",
+    "status": "imprimir"
    },
    {
     "peca": "Prateleira da esteira direita",
     "arquivo": "prateleira_da_esteira_direita.stl",
     "qtd": 1,
-    "nota": "fica como está"
+    "nota": "fica como está",
+    "status": "imprimir"
    },
    {
     "peca": "Ponta fixa da esteira",
     "arquivo": "ponta_fixa_da_esteira.stl",
     "qtd": 1,
-    "nota": "fica como está"
+    "nota": "fica como está",
+    "status": "imprimir"
    }
   ],
   "comprar": "Nada. As bolas de aço de 15 mm você já tem (usar 8 a 12).",
@@ -309,7 +323,7 @@
    "status": "nova",
    "quantidade": 1,
    "placas": [
-    "A2"
+    "A3"
    ],
    "funcao": "Fecha os postes em cima e segura o N20 com o eixo para baixo.",
    "fixa": "3 M3x10 nos postes; braçadeira de nylon no motor.",
@@ -330,9 +344,7 @@
    "id": "forro_da_rampa",
    "status": "nova",
    "quantidade": 1,
-   "placas": [
-    "A2"
-   ],
+   "placas": [],
    "funcao": "Piso 10,4 mm mais alto e calço de 5,2 mm no bolso: a bola de 15 fica com o topo e o X/Y da bola de 1\", então o ímã pega igual. O TCRT5000 fica num bolsão dentro do forro.",
    "fixa": "Colado no piso da rampa (fita dupla face ou cola). EVA novo de 5 mm encostado no EVA velho do fim do bolso.",
    "suporte": "deitado na face de baixo (a que cola na rampa)",
@@ -375,7 +387,7 @@
    "status": "nova",
    "quantidade": 1,
    "placas": [
-    "B2"
+    "A3"
    ],
    "funcao": "Estreita a fila de 26,5 para 16,6 mm: uma bola atrás da outra.",
    "fixa": "Colada no piso, encostada na parede do fundo.",
@@ -397,7 +409,7 @@
    "status": "nova",
    "quantidade": 1,
    "placas": [
-    "B2"
+    "A3"
    ],
    "funcao": "Estreita a fila esquerda de 26,5 para 16,6 mm.",
    "fixa": "Colada no piso, encostada na parede do fundo.",
@@ -416,9 +428,11 @@
   {
    "nome": "Fila",
    "id": "fila",
-   "status": "reaproveitada",
+   "status": "imprimir",
    "quantidade": 1,
-   "placas": [],
+   "placas": [
+    "A3"
+   ],
    "nota": "recebe a tira da fila",
    "funcao": "Calha onde as bolas esperam a vez de subir. O suporte do servo da comporta vem impresso junto, na frente. Desce para a direita até a comporta. Na frente, à esquerda de X 40, tem um lábio baixo por onde a bola entra vindo da bandeja.",
    "fixa": "recebe a tira da fila",
@@ -458,9 +472,11 @@
   {
    "nome": "Fila esquerda",
    "id": "fila_esquerda",
-   "status": "reaproveitada",
+   "status": "imprimir",
    "quantidade": 1,
-   "placas": [],
+   "placas": [
+    "A3"
+   ],
    "nota": "recebe a tira da fila esquerda",
    "funcao": "Calha onde as bolas esperam a vez de subir. O suporte do servo da comporta vem impresso junto, na frente. Desce para a direita até a comporta. Na frente, à esquerda de X 40, tem um lábio baixo por onde a bola entra vindo da bandeja.",
    "fixa": "recebe a tira da fila esquerda",
@@ -479,9 +495,11 @@
   {
    "nome": "Bloco esquerdo de cima",
    "id": "bloco_esquerdo_de_cima",
-   "status": "reaproveitada",
+   "status": "imprimir",
    "quantidade": 1,
-   "placas": [],
+   "placas": [
+    "A3"
+   ],
    "nota": "fica como está",
    "funcao": "Ponta esquerda do eixo de cima numa peça só: prende o perfil 2020 na parede, segura o motor NEMA 17 com a polia e leva o fim de curso KW10 da casa.",
    "fixa": "fica como está",
@@ -500,9 +518,11 @@
   {
    "nome": "Bloco esquerdo de baixo",
    "id": "bloco_esquerdo_de_baixo",
-   "status": "reaproveitada",
+   "status": "imprimir",
    "quantidade": 1,
-   "placas": [],
+   "placas": [
+    "A2"
+   ],
    "nota": "fica como está",
    "funcao": "Igual ao de cima, no eixo de baixo: perfil, motor NEMA 17 (apoiado no piso) e fim de curso da casa.",
    "fixa": "fica como está",
@@ -521,9 +541,11 @@
   {
    "nome": "Bloco direito",
    "id": "bloco_direito",
-   "status": "reaproveitada",
+   "status": "imprimir",
    "quantidade": 2,
-   "placas": [],
+   "placas": [
+    "A3"
+   ],
    "nota": "fica como está",
    "funcao": "Prende a ponta direita do perfil na parede direita. Leva a polia tensora da correia, num rasgo para esticar, e o fim de curso KW10 de segurança. São 2 iguais.",
    "fixa": "fica como está",
@@ -542,9 +564,11 @@
   {
    "nome": "Carro A",
    "id": "carro_a",
-   "status": "reaproveitada",
+   "status": "imprimir",
    "quantidade": 1,
-   "placas": [],
+   "placas": [
+    "A3"
+   ],
    "nota": "fica como está",
    "funcao": "Vai parafusado no patim do trilho de cima. Prende a correia com o fixador de alumínio e leva o eletroímã que segura e solta a bola.",
    "fixa": "fica como está",
@@ -563,9 +587,11 @@
   {
    "nome": "Carro B",
    "id": "carro_b",
-   "status": "reaproveitada",
+   "status": "imprimir",
    "quantidade": 1,
-   "placas": [],
+   "placas": [
+    "A2"
+   ],
    "nota": "o anel recebe a bucha",
    "funcao": "Vai parafusado no patim do trilho de baixo. Prende a correia com o fixador de alumínio. O anel (alvo de 38 mm, com os furos da barreira infravermelha) é impresso junto.",
    "fixa": "o anel recebe a bucha",
@@ -584,9 +610,11 @@
   {
    "nome": "Bandeja esquerda",
    "id": "bandeja_esquerda",
-   "status": "reaproveitada",
+   "status": "imprimir",
    "quantidade": 1,
-   "placas": [],
+   "placas": [
+    "A2"
+   ],
    "nota": "fica como está",
    "funcao": "Piso inclinado que recebe a bola depois da queda e a leva para a fila. O EVA 5 mm vai colado em cima.",
    "fixa": "fica como está",
@@ -605,9 +633,11 @@
   {
    "nome": "Bandeja do meio",
    "id": "bandeja_do_meio",
-   "status": "reaproveitada",
+   "status": "imprimir",
    "quantidade": 1,
-   "placas": [],
+   "placas": [
+    "B2"
+   ],
    "nota": "fica como está",
    "funcao": "Parte do meio da bandeja (embaixo do anel).",
    "fixa": "fica como está",
@@ -626,9 +656,11 @@
   {
    "nome": "Bandeja direita",
    "id": "bandeja_direita",
-   "status": "reaproveitada",
+   "status": "imprimir",
    "quantidade": 1,
-   "placas": [],
+   "placas": [
+    "A3"
+   ],
    "nota": "fica como está",
    "funcao": "Parte da direita da bandeja. Leva a bola para a esquerda, até a entrada da fila.",
    "fixa": "fica como está",
@@ -647,9 +679,11 @@
   {
    "nome": "Prateleira da esteira esquerda",
    "id": "prateleira_da_esteira_esquerda",
-   "status": "reaproveitada",
+   "status": "imprimir",
    "quantidade": 1,
-   "placas": [],
+   "placas": [
+    "A2"
+   ],
    "nota": "fica como está",
    "funcao": "Apoio deitado da esteira porta-cabo do carro A, perto do teto. São 2 metades, cada uma com os seus 2 ganchos para o teto; a da esquerda já tem a ponta fixa da esteira.",
    "fixa": "fica como está",
@@ -668,9 +702,11 @@
   {
    "nome": "Prateleira da esteira direita",
    "id": "prateleira_da_esteira_direita",
-   "status": "reaproveitada",
+   "status": "imprimir",
    "quantidade": 1,
-   "placas": [],
+   "placas": [
+    "A2"
+   ],
    "nota": "fica como está",
    "funcao": "Apoio deitado da esteira porta-cabo do carro A, perto do teto. São 2 metades, cada uma com os seus 2 ganchos para o teto; a da esquerda já tem a ponta fixa da esteira.",
    "fixa": "fica como está",
@@ -689,9 +725,11 @@
   {
    "nome": "Ponta fixa da esteira",
    "id": "ponta_fixa_da_esteira",
-   "status": "reaproveitada",
+   "status": "imprimir",
    "quantidade": 1,
-   "placas": [],
+   "placas": [
+    "A2"
+   ],
    "nota": "fica como está",
    "funcao": "Onde a ponta parada da esteira porta-cabo do carro B é parafusada, no piso.",
    "fixa": "fica como está",
@@ -723,12 +761,33 @@
    "n": "A2",
    "impressora": "A",
    "pecas": [
-    "Forro da rampa",
+    "Bandeja esquerda",
+    "Bloco esquerdo de baixo",
     "Bucha do anel",
-    "Tampa do motor"
+    "Carro B",
+    "Ponta fixa da esteira",
+    "Prateleira da esteira direita",
+    "Prateleira da esteira esquerda"
    ],
-   "horas": 2.8,
-   "stl": "compacta/imprimir/A_impressora_grande/placa_A2.stl"
+   "horas": 23.9,
+   "stl": "compacta/imprimir/mesas_R3_sem_rampa/mesa_1_impressora_grande_260.stl"
+  },
+  {
+   "n": "A3",
+   "impressora": "A",
+   "pecas": [
+    "Bandeja direita",
+    "Bloco direito (2x)",
+    "Bloco esquerdo de cima",
+    "Carro A",
+    "Fila",
+    "Fila esquerda",
+    "Tampa do motor",
+    "Tira da fila",
+    "Tira da fila esquerda"
+   ],
+   "horas": 35.0,
+   "stl": "compacta/imprimir/mesas_R3_sem_rampa/mesa_2_impressora_grande_260.stl"
   },
   {
    "n": "B1",
@@ -743,11 +802,10 @@
    "n": "B2",
    "impressora": "B",
    "pecas": [
-    "Tira da fila",
-    "Tira da fila esquerda"
+    "Bandeja do meio"
    ],
-   "horas": 2.7,
-   "stl": "compacta/imprimir/B_creality_1/placa_B2.stl"
+   "horas": 5.8,
+   "stl": "compacta/imprimir/mesas_R3_sem_rampa/mesa_3_creality_220.stl"
   },
   {
    "n": "C1",
