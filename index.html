@@ -282,7 +282,7 @@ function quadro(lista, tabs, embed, load, cap, open) {
 }
 
 try {
-  const M = await (await fetch('data/manifest.json')).json();
+  const M = await (await fetch('data/manifest.json', { cache: 'no-cache' })).json();
   const V = M.versao;
   const novas = M.pecas.filter((p) => p.status === 'nova'), reap = M.pecas.filter((p) => p.status === 'reaproveitada'), aimp = M.pecas.filter((p) => p.status === 'imprimir');
   const imprimir = novas.concat(aimp);
